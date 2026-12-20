@@ -1,0 +1,14 @@
+# Tool versions for the Foxm1 CUT&Tag analysis (from the author's methods notes).
+# Status of each version: see README.md in this folder.
+name: cuttag-foxm1
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - fastp=0.12.4
+  - bowtie2=2.4.4
+  - samtools=1.13
+  - macs2=2.2.7.1
+  - bedtools=2.30.0     # only needed if bedgraph/SEACR steps are used
+  - openjdk=8           # to run picard-2.8.0.jar (SortSam)
+  # - ucsc-liftover=377   # only to convert the blacklist mm10 -> mm39 (data preparation, not part of the pipeline run)

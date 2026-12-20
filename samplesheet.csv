@@ -1,0 +1,4 @@
+sample,rep,fastq_r1,fastq_r2,is_control,control
+Foxm1,rep12,/data/fastq/merged/Foxm1_rep12_R1_001.fastq.gz,/data/fastq/merged/Foxm1_rep12_R2_001.fastq.gz,false,Control_rep123
+Foxm1,rep3,/data/fastq/Foxm1_rep3_R1_001.fastq.gz,/data/fastq/Foxm1_rep3_R2_001.fastq.gz,false,Control_rep123
+Control,rep123,/data/fastq/merged/Control_rep123_R1_001.fastq.gz,/data/fastq/merged/Control_rep123_R2_001.fastq.gz,true,

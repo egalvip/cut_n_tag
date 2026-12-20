@@ -1,0 +1,34 @@
+# Parameters used for the Foxm1 CUT&Tag analysis (TF, narrowPeak, MACS2).
+# Run:  nextflow run main.nf -profile conda -params-file examples/foxm1_paper/params.yaml
+input: "examples/foxm1_paper/samplesheet.csv"
+outdir: "results_foxm1"
+
+# references (edit)
+genome_index: "/path/to/GRCm39/bt2-index/GRCm39"   # Ensembl GRCm39
+picard_jar: "/path/to/picard-2.8.0.jar"        # used by SortSam
+
+cores: 16
+
+# alignment / filtering (as in the original script)
+run_fastp: true
+min_frag_size: 10
+max_frag_size: 700
+min_mapq: 10
+
+# Duplicates are deliberately KEPT: no Picard MarkDuplicates, MACS2 --keep-dup all
+mark_dups: false
+remove_dups: false
+
+# peak calling: MACS2, narrow peaks
+peak_caller: "macs2"
+macs2_format: "BAMPE"
+macs2_genome: "mm"        # <- set the exact value you passed to -g
+macs2_qvalue: 0.1
+macs2_broad: false
+
+# ENCODE blacklist v2 (mm10) lifted over to GRCm39; chromosome names must match the genome (Ensembl: no "chr")
+blacklist: "/path/to/mm39-blacklist.bed"
+blacklist_mode: "flag"   # report overlapping peaks; "remove" would drop them
+
+# the original protocol did not include motif analysis
+run_motif: false
