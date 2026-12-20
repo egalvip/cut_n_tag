@@ -54,7 +54,7 @@ Caller-specific options (`macs2_*` vs `seacr_*`, `peak_types`) are ignored by th
 | `--seacr_norm`     | `non`            | `non` or `norm` (spike-in normalisation)                     |
 | `--seacr_stringency` | `stringent`    | `stringent` or `relaxed`                                     |
 | `--peak_types`     | `control,top0.01`| Comma-separated SEACR modes (ignored for MACS2)              |
-| `--macs2_broad`    | `false`          | `true` for broad marks (H3K27me3, H3K9me3, …)               |
+| `--macs2_broad`    | `false`          | `true` for broad marks (H3K27me3, H3K9me3, …)                |
 | `--macs2_genome`   | `mm`             | `hs`, `mm`, `ce`, `dm`, or numeric effective genome size     |
 | `--macs2_qvalue`   | `0.05`           | MACS2 FDR threshold                                          |
 | `--run_fastp`      | `true`           | Toggle fastp trimming                                        |
@@ -78,11 +78,11 @@ FASTQ
                        └─ FILTER_SAM  (MAPQ + mapped pairs)        │
                             └─ SORT_BAM ───── BEDGRAPH             │
                                   │                                │
-                        ┌─────────┴──────────┐                    │
+                        ┌─────────┴──────────┐                     │
                     SEACR_CALL           MACS2_CALL                │
                     (×peak_types)        (narrow or broad)         │
-                        └─────────┬──────────┘                    │
-                               PEAK_QC  ◄──── BAMs ───────────────┘
+                        └─────────┬──────────┘                     │
+                               PEAK_QC  ◄────  BAMs ───────────────┘
                            (peak_counts, widths,
                             reproducibility, FRiP,
                             qc_plots.pdf)
